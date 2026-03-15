@@ -536,70 +536,69 @@
       max-width: var(--container-max);
       margin: 0 auto;
     }
-    .conditions__header {
-      margin-bottom: var(--space-lg);
-    }
-    .conditions__header .section-heading {
-      color: var(--color-ivory);
-    }
-    .conditions__list {
-      list-style: none;
+    .conditions-header {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-top: 1px solid rgba(250,247,242,0.12);
+      gap: 48px;
+      margin-bottom: 64px;
+      align-items: end;
     }
-    .conditions__item {
+    .conditions-header .section-heading {
+      color: var(--color-ivory);
+    }
+    .conditions-intro {
+      font-size: var(--text-base);
+      color: rgba(250,247,242,0.65);
+      line-height: 1.7;
+    }
+    .conditions-grid {
       display: grid;
-      grid-template-columns: 3.5rem 1fr auto;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid rgba(250,247,242,0.12);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(250,247,242,0.08);
+    }
+    .condition-card {
+      background: var(--color-forest);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
       cursor: default;
-      transition: background var(--transition);
+      transition: background 0.3s ease;
     }
-    .conditions__item:nth-child(odd) {
-      padding-right: 3rem;
+    .condition-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--color-gold);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .conditions__item:nth-child(even) {
-      padding-left: 3rem;
-      border-left: 1px solid rgba(250,247,242,0.12);
-    }
-    .conditions__number {
+    .condition-card:hover::before { width: 100%; }
+    .condition-card:hover { background: rgba(250,247,242,0.05); }
+    .condition-card:hover .condition-num { color: var(--color-ivory); }
+    .condition-num {
       font-family: var(--font-display);
       font-size: var(--text-sm);
+      letter-spacing: 0.18em;
       color: var(--color-gold);
-      letter-spacing: 0.05em;
-      opacity: 0.75;
-      align-self: start;
-      padding-top: 0.2rem;
+      display: block;
+      margin-bottom: 12px;
+      transition: color 0.3s;
     }
-    .conditions__name {
+    .condition-name {
       font-family: var(--font-display);
-      font-size: var(--text-2xl);
-      font-weight: 400;
+      font-size: var(--text-xl);
+      font-weight: 600;
+      color: var(--color-ivory);
       line-height: 1.2;
-      transition: color var(--transition);
+      margin-bottom: 8px;
     }
-    .conditions__description {
+    .condition-desc {
       font-size: var(--text-sm);
       color: rgba(250,247,242,0.5);
-      margin-top: 0.3rem;
-      font-weight: 300;
-    }
-    .conditions__arrow {
-      color: var(--color-gold);
-      font-size: var(--text-xl);
-      opacity: 0;
-      transform: translateX(-8px);
-      transition: opacity var(--transition), transform var(--transition);
-    }
-    .conditions__item:hover .conditions__arrow {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .conditions__item:hover .conditions__name {
-      color: var(--color-gold);
+      line-height: 1.6;
     }
 
     /* ============================================================
@@ -1008,9 +1007,8 @@
       .about__text-col { padding-left: 0; }
       .about__stat-card { right: 0; }
 
-      .conditions__list { grid-template-columns: 1fr; }
-      .conditions__item:nth-child(odd) { padding-right: 0; }
-      .conditions__item:nth-child(even) { padding-left: 0; border-left: none; }
+      .conditions-header { grid-template-columns: 1fr; gap: 24px; }
+      .conditions-grid { grid-template-columns: repeat(3, 1fr); }
 
       .programme__container { grid-template-columns: 1fr; }
       .programme__thumbnail { display: none; }
@@ -1035,6 +1033,7 @@
       .form-grid { grid-template-columns: 1fr; }
       .footer__container { grid-template-columns: 1fr; }
       .footer__bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .conditions-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -1191,87 +1190,80 @@
     ============================================================ -->
     <section class="conditions" id="what-we-treat" aria-labelledby="conditions-heading">
       <div class="conditions__container">
-        <div class="conditions__header reveal">
-          <span class="section-label">What We Treat</span>
-          <h2 class="section-heading" id="conditions-heading">
-            Conditions we treat at the Centre
-          </h2>
+        <div class="conditions-header reveal">
+          <div>
+            <span class="section-label">Conditions</span>
+            <h2 class="section-heading" id="conditions-heading">What We <em>Treat</em></h2>
+          </div>
+          <div>
+            <p class="conditions-intro">
+              The Mulhall Integration Programme targets the root causes of neurodevelopmental delay — not merely the symptoms. Through individualised assessment, we identify and integrate retained primitive reflexes that underlie a wide range of conditions.
+            </p>
+          </div>
         </div>
 
-        <ol class="conditions__list" aria-label="Conditions treated">
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">01</span>
-            <div>
-              <h3 class="conditions__name">ADHD / ADD</h3>
-              <p class="conditions__description">Attention Deficit Hyperactivity Disorder &amp; Attention Deficit Disorder</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">02</span>
-            <div>
-              <h3 class="conditions__name">Dyspraxia</h3>
-              <p class="conditions__description">Developmental coordination disorder affecting movement &amp; coordination</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">03</span>
-            <div>
-              <h3 class="conditions__name">Dyslexia</h3>
-              <p class="conditions__description">Reading, writing, and language processing difficulties</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">04</span>
-            <div>
-              <h3 class="conditions__name">Asperger's / Autism</h3>
-              <p class="conditions__description">Autism Spectrum Disorder &amp; Asperger's syndrome</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">05</span>
-            <div>
-              <h3 class="conditions__name">Sensory Processing</h3>
-              <p class="conditions__description">Sensory Processing Disorder affecting daily life &amp; learning</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">06</span>
-            <div>
-              <h3 class="conditions__name">Anxiety</h3>
-              <p class="conditions__description">Childhood anxiety and related neurodevelopmental difficulties</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">07</span>
-            <div>
-              <h3 class="conditions__name">Glue Ear</h3>
-              <p class="conditions__description">Persistent middle ear fluid affecting hearing &amp; development</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">08</span>
-            <div>
-              <h3 class="conditions__name">Bedwetting</h3>
-              <p class="conditions__description">Nocturnal enuresis linked to neurodevelopmental factors</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-          <li class="conditions__item reveal">
-            <span class="conditions__number" aria-hidden="true">09</span>
-            <div>
-              <h3 class="conditions__name">Retained Reflex Syndrome</h3>
-              <p class="conditions__description">The root cause of many neurodevelopmental delays</p>
-            </div>
-            <span class="conditions__arrow" aria-hidden="true">→</span>
-          </li>
-        </ol>
+        <div class="conditions-grid" aria-label="Conditions treated">
+          <div class="condition-card reveal">
+            <span class="condition-num" aria-hidden="true">01</span>
+            <div class="condition-name">ADHD &amp; ADD</div>
+            <div class="condition-desc">Attention deficit and hyperactivity challenges rooted in neurological dysregulation</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-1">
+            <span class="condition-num" aria-hidden="true">02</span>
+            <div class="condition-name">Dyspraxia</div>
+            <div class="condition-desc">Developmental coordination disorder affecting physical and cognitive planning</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-2">
+            <span class="condition-num" aria-hidden="true">03</span>
+            <div class="condition-name">Dyslexia</div>
+            <div class="condition-desc">Reading and language processing difficulties with neurological origins</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-3">
+            <span class="condition-num" aria-hidden="true">04</span>
+            <div class="condition-name">Autism &amp; Asperger's</div>
+            <div class="condition-desc">Neurodevelopmental conditions affecting communication and sensory processing</div>
+          </div>
+          <div class="condition-card reveal">
+            <span class="condition-num" aria-hidden="true">05</span>
+            <div class="condition-name">Sensory Processing Disorder</div>
+            <div class="condition-desc">Difficulties integrating and responding to sensory information from the environment</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-1">
+            <span class="condition-num" aria-hidden="true">06</span>
+            <div class="condition-name">Anxiety</div>
+            <div class="condition-desc">Nervous system dysregulation contributing to persistent anxiety responses</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-2">
+            <span class="condition-num" aria-hidden="true">07</span>
+            <div class="condition-name">Glue Ear</div>
+            <div class="condition-desc">Hearing and fluid-related ear conditions with developmental implications</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-3">
+            <span class="condition-num" aria-hidden="true">08</span>
+            <div class="condition-name">Bedwetting</div>
+            <div class="condition-desc">Enuresis linked to retained reflexes and incomplete neurological maturation</div>
+          </div>
+          <div class="condition-card reveal">
+            <span class="condition-num" aria-hidden="true">09</span>
+            <div class="condition-name">Motor Skill Difficulties</div>
+            <div class="condition-desc">Fine and gross motor challenges including balance and coordination</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-1">
+            <span class="condition-num" aria-hidden="true">10</span>
+            <div class="condition-name">Processing Delays</div>
+            <div class="condition-desc">Slow or disrupted processing of information across sensory and cognitive channels</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-2">
+            <span class="condition-num" aria-hidden="true">11</span>
+            <div class="condition-name">Balance &amp; Coordination</div>
+            <div class="condition-desc">Vestibular and proprioceptive challenges affecting physical performance</div>
+          </div>
+          <div class="condition-card reveal reveal-delay-3">
+            <span class="condition-num" aria-hidden="true">12</span>
+            <div class="condition-name">Retained Reflex Syndrome</div>
+            <div class="condition-desc">The underlying neurological condition at the root of many developmental challenges</div>
+          </div>
+        </div>
       </div>
     </section>
 
